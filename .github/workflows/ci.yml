@@ -1,0 +1,96 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/doctor.mjs
+      - run: node scripts/check-lockfile.mjs --strict
+      - run: node scripts/check-no-secrets.mjs
+      - run: node scripts/check-versions.mjs
+      - run: node scripts/check-doc-links.mjs
+      - run: node scripts/audit-docs.mjs
+      - run: node scripts/audit-readme.mjs
+      - run: node scripts/audit-protocol-hardening.mjs
+      - run: node scripts/audit-sensitive-functionality.mjs
+      - run: node scripts/audit-bughunt-regressions.mjs
+      - run: node scripts/audit-release-automation.mjs
+      - run: node scripts/audit-dependency-policy.mjs
+      - run: node scripts/audit-evals.mjs
+      - run: node scripts/audit-package-contents.mjs
+      - run: node scripts/audit-clean-state.mjs
+      - run: node scripts/audit-cleanup-safety.mjs
+      - run: node scripts/audit-final-readiness.mjs
+      - run: node scripts/check-english-only.mjs
+      - run: node scripts/showcase-check.mjs
+
+  typescript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - run: pnpm validate:static
+      - run: pnpm release:automation:audit
+      - run: pnpm dependency:policy:audit
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: forge build
+        working-directory: contracts
+      - run: forge test -vvv
+        working-directory: contracts
+
+  local-anvil-simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - run: pnpm simulate:local:clean
+      - run: pnpm clean:audit

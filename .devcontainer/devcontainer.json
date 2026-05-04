@@ -1,0 +1,19 @@
+{
+  "name": "local-x402-agent-payments-lab",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/app",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "tamasfe.even-better-toml",
+        "NomicFoundation.hardhat-solidity"
+      ]
+    }
+  },
+  "postCreateCommand": "pnpm doctor"
+}

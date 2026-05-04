@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm 10 supply-chain guardrails. Keep direct dependencies exact-pinned,
+# commit pnpm-lock.yaml, and delay newly-published transitive resolutions.
+minimumReleaseAge: 1440
+blockExoticSubdeps: true
+engineStrict: true
+allowBuilds:
+  esbuild: true

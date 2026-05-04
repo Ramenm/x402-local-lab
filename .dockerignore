@@ -1,0 +1,17 @@
+.git
+node_modules
+.pnpm-store
+.env
+.env.*
+!.env.example
+!.env.testnet.example
+!.env.mainnet.example
+contracts/out
+contracts/cache
+contracts/broadcast
+coverage
+dist
+.simulations
+reports/runtime-evidence
+run-history/*/*.json
+*.log

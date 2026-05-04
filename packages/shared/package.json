@@ -1,0 +1,17 @@
+{
+  "name": "@local-x402/shared",
+  "version": "0.16.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --pool forks --testTimeout 10000"
+  },
+  "dependencies": {
+    "viem": "2.22.17"
+  }
+}

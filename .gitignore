@@ -1,0 +1,43 @@
+# Node / package managers
+node_modules/
+.pnpm-store/
+
+# Build and test outputs
+dist/
+coverage/
+*.log
+*.tmp
+.tmp*
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+!.env.testnet.example
+!.env.mainnet.example
+*.pem
+*.key
+.npmrc
+
+# Foundry generated artifacts
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+
+# Generated simulation/evidence artifacts
+.simulations/
+reports/runtime-evidence/
+docs/LOCAL_ANVIL_DEMO_LOG.md
+run-history/local-anvil/*.json
+run-history/testnet/*.json
+run-history/mainnet/*.json
+!run-history/**/.gitkeep
+!run-history/README.md
+
+# OS / editor
+.DS_Store
+.idea/
+.omx/
+.vscode/*
+!.vscode/extensions.json

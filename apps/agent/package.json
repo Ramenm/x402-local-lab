@@ -1,0 +1,23 @@
+{
+  "name": "@local-x402/agent",
+  "version": "0.16.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "demo:anvil": "tsx src/demoAnvil.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.0.0",
+    "@local-x402/api": "workspace:*",
+    "@local-x402/facilitator": "workspace:*",
+    "@local-x402/shared": "workspace:*",
+    "viem": "2.22.17"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "tintinweb.solidity-visual-auditor",
+    "NomicFoundation.hardhat-solidity",
+    "JuanBlanco.solidity"
+  ]
+}
