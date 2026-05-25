@@ -16,6 +16,6 @@
     "@local-x402/facilitator": "workspace:*",
     "@local-x402/shared": "workspace:*",
     "hono": "4.12.15",
-    "viem": "2.22.17"
+    "viem": "2.50.4"
   }
 }
