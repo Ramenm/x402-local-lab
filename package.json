@@ -58,11 +58,11 @@
     "readme:audit": "node scripts/audit-readme.mjs"
   },
   "devDependencies": {
-    "@types/node": "22.10.2",
-    "tsx": "4.19.2",
-    "typescript": "5.7.2",
-    "vitest": "2.1.8",
-    "prettier": "3.4.2"
+    "@types/node": "26.1.0",
+    "tsx": "4.23.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.9",
+    "prettier": "3.9.4"
   },
   "engines": {
     "node": ">=20.0.0"

@@ -14,9 +14,9 @@
     "start": "tsx src/server.ts"
   },
   "dependencies": {
-    "@hono/node-server": "2.0.0",
+    "@hono/node-server": "2.0.8",
     "@local-x402/facilitator": "workspace:*",
     "@local-x402/shared": "workspace:*",
-    "hono": "4.12.15"
+    "hono": "4.12.27"
   }
 }
