@@ -17,6 +17,6 @@
     "@hono/node-server": "2.0.0",
     "@local-x402/facilitator": "workspace:*",
     "@local-x402/shared": "workspace:*",
-    "hono": "4.12.15"
+    "hono": "4.12.32"
   }
 }
