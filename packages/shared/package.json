@@ -12,6 +12,6 @@
     "test": "vitest run --pool forks --testTimeout 10000"
   },
   "dependencies": {
-    "viem": "2.22.17"
+    "viem": "2.55.8"
   }
 }

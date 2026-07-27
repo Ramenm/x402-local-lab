@@ -13,6 +13,6 @@
   },
   "dependencies": {
     "@local-x402/shared": "workspace:*",
-    "viem": "2.22.17"
+    "viem": "2.55.8"
   }
 }
